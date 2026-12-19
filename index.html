@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b0b12">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>Meu app de música</title>
 <style>
 :root{--bg:#0b0b12;--card:#1a1a26;--hover:#262636;--tx:#fff;--mut:#9a9ab0;--g:#1DB954}
@@ -314,6 +317,7 @@ $('q').oninput = () => {
 };
 
 carregar($('l-inicio'), { order: 'popularity_week', lang: 'pt' });
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
 </html>
