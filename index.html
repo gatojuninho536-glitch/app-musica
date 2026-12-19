@@ -185,8 +185,17 @@ function tocar(tracks, i) {
   $('pt').textContent = t.name;
   $('pa').textContent = t.artist_name;
   if (t.image) $('cap').src = t.image;
+  if ('mediaSession' in navigator) {
+    navigator.mediaSession.metadata = new MediaMetadata({ title: t.name, artist: t.artist_name, artwork: t.image ? [{ src: t.image, sizes: '200x200', type: 'image/jpeg' }] : [] });
+  }
 }
 
+if ('mediaSession' in navigator) {
+  const acoes = { play: () => { if (modo === 'audio') au.play(); }, pause: () => { if (modo === 'audio') au.pause(); },
+    previoustrack: () => passar(-1), nexttrack: () => passar(1),
+    seekto: d => { if (modo === 'audio') au.currentTime = d.seekTime; } };
+  Object.keys(acoes).forEach(k => { try { navigator.mediaSession.setActionHandler(k, acoes[k]); } catch (e) {} });
+}
 au.onplay = () => { if (modo === 'audio') $('play').textContent = '⏸'; };
 au.onpause = () => { if (modo === 'audio') $('play').textContent = '▶'; };
 au.onended = () => passar(1);
